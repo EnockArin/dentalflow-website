@@ -1,0 +1,10 @@
+# Netlify redirects file
+# https://docs.netlify.com/routing/redirects/
+
+# Redirect common paths
+/privacy /privacy-policy.html 200
+/privacy-policy /privacy-policy.html 200
+/legal /privacy-policy.html 200
+
+# Handle 404 errors - redirect to home
+/* /index.html 404

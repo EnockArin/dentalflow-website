@@ -1,0 +1,222 @@
+<!-- DentalFlow Footer Code Injection for Squarespace -->
+<!-- Add this to Settings > Advanced > Code Injection > Footer -->
+
+<script>
+// Initialize Lucide icons after page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+    
+    // Add trading name to footer if not already present
+    const footer = document.querySelector('footer') || document.querySelector('.site-footer');
+    if (footer && !footer.querySelector('.trading-name')) {
+        const tradingNameElement = document.createElement('p');
+        tradingNameElement.className = 'trading-name';
+        tradingNameElement.style.cssText = `
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-sm);
+            opacity: 0.8;
+            color: var(--primary-light);
+            text-align: center;
+        `;
+        tradingNameElement.textContent = 'DentalFlow is the trading name of LendAI Limited.';
+        footer.appendChild(tradingNameElement);
+    }
+});
+
+// Function to add feature icons if they don't exist
+function addFeatureIcons() {
+    // Map of feature titles to Lucide icon names
+    const iconMap = {
+        'Barcode Scanning': 'scan-line',
+        'Real-time Updates': 'refresh-cw',
+        'Treatment Kits': 'package',
+        'Stock Alerts': 'bell',
+        'Secure & Private': 'shield-check',
+        'Simple Interface': 'smile'
+    };
+    
+    // Find feature sections and add icons
+    Object.keys(iconMap).forEach(featureTitle => {
+        const headings = document.querySelectorAll('h3, h2, h4');
+        headings.forEach(heading => {
+            if (heading.textContent.trim() === featureTitle) {
+                const parent = heading.parentElement;
+                if (parent && !parent.querySelector('i[data-lucide]')) {
+                    const iconContainer = document.createElement('div');
+                    iconContainer.className = 'feature-icon';
+                    iconContainer.style.cssText = `
+                        margin-bottom: var(--spacing-lg);
+                        display: flex;
+                        justify-content: center;
+                    `;
+                    
+                    const icon = document.createElement('i');
+                    icon.setAttribute('data-lucide', iconMap[featureTitle]);
+                    icon.style.cssText = `
+                        width: 60px !important;
+                        height: 60px !important;
+                        color: var(--primary) !important;
+                        stroke-width: 1.5 !important;
+                    `;
+                    
+                    iconContainer.appendChild(icon);
+                    parent.insertBefore(iconContainer, heading);
+                }
+            }
+        });
+    });
+    
+    // Re-initialize icons after adding them
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+// Add icons after a short delay to ensure content is loaded
+setTimeout(addFeatureIcons, 1000);
+
+// Handle waitlist form submission (if present)
+document.addEventListener('DOMContentLoaded', function() {
+    const waitlistForm = document.querySelector('.waitlist-form');
+    if (waitlistForm) {
+        waitlistForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // You can integrate this with your email service
+            alert('Thank you for joining our waitlist! We\'ll notify you when DentalFlow launches.');
+            
+            // Optional: Send to your email service
+            // Example: Send to a Google Form, Mailchimp, or other service
+            console.log('Waitlist signup:', email);
+        });
+    }
+});
+</script>
+
+<style>
+/* Additional footer styling */
+.site-footer,
+footer {
+    background-color: var(--primary-dark) !important;
+    color: var(--white) !important;
+    padding: 60px 0 30px 0 !important;
+}
+
+.site-footer h3,
+.site-footer h4,
+footer h3,
+footer h4 {
+    color: var(--primary-light) !important;
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+.site-footer p,
+footer p {
+    color: var(--primary-light) !important;
+}
+
+.site-footer a,
+footer a {
+    color: var(--primary-light) !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+}
+
+.site-footer a:hover,
+footer a:hover {
+    color: var(--white) !important;
+}
+
+.site-footer .copyright,
+footer .copyright,
+.footer-bottom {
+    border-top: 1px solid var(--primary) !important;
+    padding-top: var(--spacing-lg) !important;
+    text-align: center !important;
+    color: var(--primary-light) !important;
+    margin-top: var(--spacing-xl) !important;
+}
+
+.trading-name {
+    font-size: var(--font-size-sm) !important;
+    margin-top: var(--spacing-sm) !important;
+    opacity: 0.8 !important;
+    color: var(--primary-light) !important;
+    text-align: center !important;
+}
+
+/* Privacy Policy page specific styles */
+.privacy-policy-page,
+.privacy-policy {
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: var(--spacing-xl) var(--spacing-md) !important;
+}
+
+.privacy-policy-page h1,
+.privacy-policy h1 {
+    color: var(--primary) !important;
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+.privacy-policy-page h2,
+.privacy-policy h2 {
+    color: var(--primary-dark) !important;
+    margin-top: var(--spacing-xl) !important;
+    margin-bottom: var(--spacing-lg) !important;
+    border-bottom: 2px solid var(--primary-light) !important;
+    padding-bottom: var(--spacing-sm) !important;
+}
+
+.privacy-policy-page h3,
+.privacy-policy h3 {
+    color: var(--primary) !important;
+    margin-top: var(--spacing-lg) !important;
+    margin-bottom: var(--spacing-md) !important;
+}
+
+.last-updated {
+    font-style: italic !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: var(--spacing-xxl) !important;
+}
+
+.policy-content {
+    line-height: 1.7 !important;
+}
+
+.policy-content ul {
+    margin-left: var(--spacing-lg) !important;
+    margin-bottom: var(--spacing-md) !important;
+}
+
+.policy-content li {
+    margin-bottom: var(--spacing-sm) !important;
+}
+
+.policy-content p {
+    margin-bottom: var(--spacing-md) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .feature-icon {
+        margin-bottom: var(--spacing-md) !important;
+    }
+    
+    .store-badge {
+        width: 180px !important;
+        height: 50px !important;
+        margin: var(--spacing-sm) !important;
+    }
+    
+    .waitlist-form {
+        margin: var(--spacing-lg) var(--spacing-md) !important;
+        padding: var(--spacing-lg) !important;
+    }
+}
+</style>

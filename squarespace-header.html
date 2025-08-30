@@ -1,0 +1,260 @@
+<!-- DentalFlow Header Code Injection for Squarespace -->
+<!-- Add this to Settings > Advanced > Code Injection > Header -->
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+/* DentalFlow Brand Colors and Styles */
+:root {
+    /* DentalFlow Brand Colors */
+    --primary: #2E86AB;
+    --primary-light: #A4CDF0;
+    --primary-dark: #1B4D7C;
+    --secondary: #F24236;
+    --accent: #F6AE2D;
+    
+    /* Status Colors */
+    --success: #2ECC71;
+    --warning: #F39C12;
+    --danger: #E74C3C;
+    
+    /* Neutral Colors */
+    --white: #FFFFFF;
+    --light-gray: #F8F9FA;
+    --gray: #6C757D;
+    --dark-gray: #495057;
+    --black: #212529;
+    
+    /* Text Colors */
+    --text-primary: #212529;
+    --text-secondary: #6C757D;
+    --text-light: #ADB5BD;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+    
+    /* Typography */
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Override Squarespace defaults with DentalFlow styling */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    line-height: 1.6;
+    color: var(--text-primary) !important;
+}
+
+/* Header styling */
+.header-title-text a, 
+.header-title-text,
+.site-title a,
+.site-title {
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    font-size: var(--font-size-2xl) !important;
+}
+
+/* Navigation styling */
+.header-nav-item a,
+.main-nav a {
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+    transition: color 0.2s ease;
+}
+
+.header-nav-item a:hover,
+.main-nav a:hover {
+    color: var(--primary) !important;
+}
+
+/* Hero section styling */
+.hero-section,
+.page-section:first-of-type {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+    color: var(--white) !important;
+    text-align: center !important;
+}
+
+.hero-section h1,
+.hero-section h2,
+.page-section:first-of-type h1,
+.page-section:first-of-type h2 {
+    color: var(--white) !important;
+    font-weight: 700 !important;
+}
+
+.hero-section p,
+.page-section:first-of-type p {
+    color: var(--primary-light) !important;
+    font-size: var(--font-size-lg) !important;
+}
+
+/* Button styling */
+.sqs-button-element--primary,
+.btn-primary {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    padding: var(--spacing-md) var(--spacing-xl) !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.sqs-button-element--primary:hover,
+.btn-primary:hover {
+    background-color: var(--primary-dark) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.sqs-button-element--secondary,
+.btn-secondary {
+    background-color: transparent !important;
+    color: var(--primary) !important;
+    border: 2px solid var(--primary) !important;
+    border-radius: var(--radius-md) !important;
+    padding: var(--spacing-md) var(--spacing-xl) !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.sqs-button-element--secondary:hover,
+.btn-secondary:hover {
+    background-color: var(--primary) !important;
+    color: var(--white) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Feature cards styling */
+.feature-card,
+.summary-item {
+    background-color: var(--white) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    padding: var(--spacing-xl) !important;
+    text-align: center !important;
+    transition: transform 0.2s ease !important;
+}
+
+.feature-card:hover,
+.summary-item:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.feature-card h3,
+.summary-item h3 {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Icon styling for Lucide icons */
+.feature-icon i {
+    width: 60px !important;
+    height: 60px !important;
+    color: var(--primary) !important;
+    stroke-width: 1.5 !important;
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+/* Section headings */
+.section-title,
+.page-title {
+    color: var(--primary) !important;
+    text-align: center !important;
+    font-weight: 600 !important;
+}
+
+/* Benefits section */
+.benefits-section h2,
+.benefits h2 {
+    color: var(--primary) !important;
+    text-align: center !important;
+}
+
+/* Download section */
+.download-section {
+    background-color: var(--light-gray) !important;
+    text-align: center !important;
+}
+
+.store-badge {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 200px !important;
+    height: 60px !important;
+    background-color: var(--black) !important;
+    color: var(--white) !important;
+    border-radius: var(--radius-md) !important;
+    text-decoration: none !important;
+    margin: var(--spacing-md) !important;
+    transition: transform 0.2s ease !important;
+    opacity: 0.7 !important;
+}
+
+.store-badge:hover {
+    transform: translateY(-2px) !important;
+    opacity: 0.9 !important;
+}
+
+.store-badge span {
+    font-size: var(--font-size-sm) !important;
+    line-height: 1 !important;
+}
+
+.store-badge strong {
+    font-size: var(--font-size-lg) !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+/* Waitlist form styling */
+.waitlist-form {
+    background-color: var(--white) !important;
+    padding: var(--spacing-xl) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-md) !important;
+    max-width: 500px !important;
+    margin: var(--spacing-xl) auto !important;
+}
+
+.waitlist-form input {
+    border: 2px solid var(--primary-light) !important;
+    border-radius: var(--radius-md) !important;
+    padding: var(--spacing-md) !important;
+    font-size: var(--font-size-base) !important;
+    width: 100% !important;
+    margin-bottom: var(--spacing-md) !important;
+}
+
+.waitlist-form input:focus {
+    outline: none !important;
+    border-color: var(--primary) !important;
+}
+</style>
