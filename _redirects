@@ -1,6 +1,9 @@
 # Netlify redirects file
 # https://docs.netlify.com/routing/redirects/
 
+# Form success page
+/success /thank-you.html 200
+
 # Redirect common paths
 /privacy /privacy-policy.html 200
 /privacy-policy /privacy-policy.html 200
